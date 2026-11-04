@@ -1,0 +1,23 @@
+- name: Add VSCodium dnf repository
+  ansible.builtin.copy:
+    src: vscodium.repo
+    dest: "/etc/yum.repos.d/vscodium.repo"
+    mode: '0644'
+  become: true
+  tags: vscodium
+
+- name: Install VSCodium
+  become: true
+  ansible.builtin.dnf:
+    name: codium
+    state: present
+    update_cache: true
+  tags: vscodium
+
+- name: Install VSCodium extensions
+  ansible.builtin.command:
+    cmd: "codium --install-extension {{ item }}"
+  loop: "{{ vscodium_extensions}}"
+  become: true
+  become_user: "{{ target_user }}"
+  tags: vscodium

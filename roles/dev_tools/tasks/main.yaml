@@ -9,3 +9,6 @@
 
 - name: Include Starship prompt setup tasks
   ansible.builtin.include_tasks: starship.yaml
+
+- name: Include VSCodium setup tasks
+  ansible.builtin.include_tasks: vscodium.yaml
