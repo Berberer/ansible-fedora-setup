@@ -11,3 +11,4 @@
     - role: desktop_init
       tags:
         - nerd_font
+        - bluetooth

@@ -1,2 +1,5 @@
 - name: Install a specified Nerd Font variant
   ansible.builtin.include_tasks: nerd_font.yaml
+
+- name: Disable Bluetooth by default
+  ansible.builtin.include_tasks: bluetooth.yaml

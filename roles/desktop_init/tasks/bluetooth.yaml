@@ -1,0 +1,17 @@
+- name: Ensure Bluetooth adapters start powered off
+  become: true
+  community.general.ini_file:
+    path: /etc/bluetooth/main.conf
+    section: Policy
+    option: AutoEnable
+    value: "false"
+    backup: true
+    mode: "0644"
+  tags: bluetooth
+
+- name: Restart Bluetooth service
+  become: true
+  ansible.builtin.systemd:
+    name: bluetooth.service
+    state: restarted
+  tags: bluetooth
